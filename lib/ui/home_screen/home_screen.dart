@@ -1,13 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:news_flutter/api/model/category/category.dart';
+import 'package:news_flutter/l10n/app_localizations.dart';
 import 'package:news_flutter/ui/drawer/home_drawer.dart';
-import 'package:news_flutter/ui/home_screen/category_fragment/categoryFragment.dart';
+import 'package:news_flutter/ui/home_screen/category_fragment/category_Fragment.dart';
 import 'package:news_flutter/ui/home_screen/catigray_details/categry_Details.dart';
 import 'package:news_flutter/ui/searchScreen/search_screen.dart';
 import 'package:news_flutter/utils/app_color.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final Function(Locale) onLanguageChange;
+  final Function(ThemeMode) onThemeChange;
+  final ThemeMode currentTheme;
+
+  HomeScreen({
+    super.key,
+    required this.onLanguageChange,
+    required this.onThemeChange,
+    required this.currentTheme,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -32,31 +42,35 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final local = AppLocalizations.of(context)!;
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).primaryColor,
 
         title: Text(
           selectedCategory == null
-              ? "Home"
+              ? local.home
               : selectedCategory!.title,
-          style: Theme.of(context).textTheme.headlineMedium,
+
+          style: Theme.of(context)
+              .textTheme
+              .headlineMedium,
         ),
 
         centerTitle: true,
 
-        // 🔍 Search Icon
         actions: [
           IconButton(
             onPressed: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const SearchScreen(),
+                  builder: (context) => SearchScreen(),
                 ),
               );
             },
-            icon: const Icon(
+            icon: Icon(
               Icons.search,
             ),
           ),
@@ -68,11 +82,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
         child: HomeDrawer(
           onDrawerClick: onDrawerItemClick,
+          onLanguageChange: widget.onLanguageChange,
+          onThemeChange: widget.onThemeChange,
+          currentTheme: widget.currentTheme,
         ),
       ),
 
       body: selectedCategory == null
-          ? Categoryfragment(
+          ? CategoryFragment(
               onCategoryItemClick:
                   onCategoryItemClick,
             )

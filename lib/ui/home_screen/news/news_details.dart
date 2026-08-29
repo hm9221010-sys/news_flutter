@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:news_flutter/api/model/news.dart';
+import 'package:news_flutter/l10n/app_localizations.dart';
 
 class NewsDetailsScreen extends StatelessWidget {
   final News news;
@@ -54,7 +55,7 @@ class NewsDetailsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Article"),
+        title:  Text(AppLocalizations.of(context)!.article),
         centerTitle: true,
       ),
 
@@ -76,7 +77,7 @@ class NewsDetailsScreen extends StatelessWidget {
                       fit: BoxFit.cover,
 
                       placeholder: (context, url) {
-                        return const SizedBox(
+                        return  SizedBox(
                           height: 240,
                           child: Center(
                             child: CircularProgressIndicator(),
@@ -181,7 +182,7 @@ class NewsDetailsScreen extends StatelessWidget {
                     : null,
                
                 label:  Text(
-                  "View Full Article",
+                  AppLocalizations.of(context)!.view_full_article,
                   style: Theme.of(context).textTheme.labelLarge
                 ),
               ),

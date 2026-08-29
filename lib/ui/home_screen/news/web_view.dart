@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:news_flutter/api/model/news.dart';
+import 'package:news_flutter/l10n/app_localizations.dart';
 
 class NewsDetailsScreen extends StatelessWidget {
   final News news;
@@ -190,7 +191,7 @@ class NewsDetailsScreen extends StatelessWidget {
                   Icons.open_in_browser,
                 ),
                 label:  Text(
-                  "View Full Article",
+                  AppLocalizations.of(context)!.view_full_article,
                   style: Theme.of(context).textTheme.headlineLarge
                 ),
               ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:news_flutter/api/model/category/category.dart';
+import 'package:news_flutter/l10n/app_localizations.dart';
 import 'package:news_flutter/utils/app_color.dart';
 import 'package:news_flutter/utils/app_size.dart';
 
@@ -65,7 +66,7 @@ class CategoryItem extends StatelessWidget {
                   ),
                   
                   child: Text(
-                    'View All',
+                    AppLocalizations.of(context)!.view_all,
                     style: Theme.of(context)
                         .textTheme
                         .headlineMedium,

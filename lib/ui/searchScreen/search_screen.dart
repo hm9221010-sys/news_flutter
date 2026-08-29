@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:news_flutter/api/model/api_manager.dart';
 import 'package:news_flutter/api/model/news_response.dart';
+import 'package:news_flutter/l10n/app_localizations.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -37,7 +38,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Search"),
+        title:  Text(AppLocalizations.of(context)!.search),
       ),
 
       body: Padding(
@@ -56,8 +57,8 @@ class _SearchScreenState extends State<SearchScreen> {
               },
 
              decoration: InputDecoration(
-                     hintText: "Search",
-                     prefixIcon: const Icon(
+                     hintText: AppLocalizations.of(context)!.search,
+                     prefixIcon:  Icon(
                   Icons.search,
                 ),
                 suffixIcon: IconButton(
@@ -99,7 +100,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                 CircularProgressIndicator(),
                           );
                         }
-                    /// Error
+                        /// Error
                         if (snapshot.hasError) {
                           return Center(
                             child: Text(

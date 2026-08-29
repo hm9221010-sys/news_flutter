@@ -3,6 +3,7 @@ import 'package:news_flutter/api/model/api_manager.dart';
 import 'package:news_flutter/api/model/news.dart';
 import 'package:news_flutter/api/model/news_response.dart';
 import 'package:news_flutter/api/model/source.dart';
+import 'package:news_flutter/l10n/app_localizations.dart';
 import 'package:news_flutter/ui/home_screen/catigray_details/widget/main_error_widget.dart';
 import 'package:news_flutter/ui/home_screen/catigray_details/widget/main_loding_widget.dart';
 import 'package:news_flutter/ui/home_screen/news/news_item.dart';
@@ -200,7 +201,7 @@ class _NewsWidgetState extends State<NewsWidget> {
         if (newsList.isEmpty) {
           return  Center(
             child: Text(
-              "No News Found",
+              AppLocalizations.of(context)!.no_news,
               style: Theme.of(context).textTheme.headlineLarge,
               
             ),
